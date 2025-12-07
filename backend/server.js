@@ -61,5 +61,14 @@ app.post('/api/recommendations', (req, res) => {
     res.json(suggestions);
 });
 
-const PORT = 5000;
+// Serve frontend static files
+const path = require('path');
+app.use(express.static(path.join(__dirname, '../frontend/out')));
+
+// Handle Next.js routing (catch-all)
+app.get('*', (req, res) => {
+    res.sendFile(path.join(__dirname, '../frontend/out', 'index.html'));
+});
+
+const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => console.log(`Backend server running on port ${PORT}`));
